@@ -60,8 +60,22 @@ The enumeration has finished
 amass enum -passive -d softserveinc.com -src
 ```
 
+Уривок виводу (найбільше імен дав Crtsh, база журналів сертифікатів):
+
 ```text
-⬜ ВСТАВИТИ ВИВІД
+[HackerTarget]    myheart.softserveinc.com
+[HackerTarget]    manage.softserveinc.com
+[HackerTarget]    mail.softserveinc.com
+[RapidDNS]        opentech.softserveinc.com
+[CertSpotter]     qad-support.softserveinc.com
+[Maltiverse]      prex.softserveinc.com
+[DNS SRV]         _sips._tcp.softserveinc.com
+[Bing]            www.softserveinc.com
+[Crtsh]           moodle.softserveinc.com
+[Crtsh]           e-learning.softserveinc.com
+...
+The enumeration has finished
+Discoveries are being migrated into the local database
 ```
 
 ### 2.4. Пошук за організацією
