@@ -155,6 +155,6 @@ amass db -show -d softserveinc.com
 amass db -names -d softserveinc.com
 ```
 
-```text
-⬜ ВСТАВИТИ ВИВІД
-```
+![Імена з бази: перша частина виводу](images/amass-09-db-only-names.png)
+
+Цей список довший: у ньому є й імена лише з пасивного сканування, наприклад `1c`, `dashboard`, `saml-lv-gw3`. `-show` вивів тільки імена, для яких відомі IP-адреси.
