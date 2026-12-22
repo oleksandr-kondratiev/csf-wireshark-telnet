@@ -78,6 +78,8 @@ The enumeration has finished
 Discoveries are being migrated into the local database
 ```
 
+![Пасивний пошук: перша частина виводу](images/amass-04-enum-passive.png)
+
 ### 2.4. Пошук за організацією
 
 Шукає автономні системи (AS), в описі яких є вказана назва.
@@ -87,8 +89,14 @@ amass intel -org google
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+ASN: 44384 - Test a hrefwww.google.comtesta.
+        92.61.192.0/20
+        185.111.140.0/22
 ```
+
+![Пошук за назвою google](images/amass-05-intel-org.png)
+
+Пошук іде за текстом опису, тому збіг слова не означає, що мережа належить Google. Тут в описі лише згадано `www.google.com`.
 
 ### 2.5. Reverse Whois
 
