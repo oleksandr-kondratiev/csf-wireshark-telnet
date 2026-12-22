@@ -133,10 +133,25 @@ Found: cdninc.softserveinc.com
 
 ### 2.7. Перегляд збережених результатів
 
-`-show` виводить результати з локальної бази, `-names` лише імена.
+`-show` виводить результати з локальної бази й підсумок за мережами.
 
 ```bash
 amass db -show -d softserveinc.com
+```
+
+```text
+82 names discovered - cert: 63, api: 3, scrape: 3, dns: 13
+```
+
+![Імена з локальної бази](images/amass-07-db-names.png)
+
+![Підсумок із бази за ASN](images/amass-08-db-summary.png)
+
+База показує ті самі 82 імені, що й крок 2.2.
+
+`-names` виводить лише імена.
+
+```bash
 amass db -names -d softserveinc.com
 ```
 
