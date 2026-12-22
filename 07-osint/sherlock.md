@@ -2,7 +2,7 @@
 
 ## 1. Середовище
 
-Kali Linux ARM64 у UTM, Sherlock із пакета Kali. Нікнейм: `softserve`, приклад з інструкції уроку.
+Kali Linux ARM64 у UTM, Sherlock 0.16.0 із пакета Kali. Нікнейм: `softserve`, приклад з інструкції уроку.
 
 ## 2. Хід роботи
 
@@ -17,8 +17,10 @@ sherlock --version
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+Sherlock v0.16.0
 ```
+
+![Встановлення і версія Sherlock](images/sherlock-01-install.png)
 
 ### 2.2. Пошук з усіма результатами
 
