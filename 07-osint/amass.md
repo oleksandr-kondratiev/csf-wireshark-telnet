@@ -24,8 +24,12 @@ amass -h
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+amass_Linux_arm64.zip: OK
+v3.23.3
+Usage: amass intel|enum|viz|track|db [options]
 ```
+
+![Перевірка архіву, версія та довідка Amass](images/amass-01-install.png)
 
 ### 2.2. Базовий пошук субдоменів
 
@@ -35,9 +39,18 @@ amass -h
 amass enum -d softserveinc.com
 ```
 
+Amass знайшов 82 імені:
+
 ```text
-⬜ ВСТАВИТИ ВИВІД
+82 names discovered - cert: 31, api: 29, dns: 7, scrape: 15
+The enumeration has finished
 ```
+
+![Знайдені субдомени](images/amass-02-enum-names.png)
+
+Підсумок за автономними системами (ASN) і підмережами:
+
+![Підсумок сканування за ASN](images/amass-03-enum-summary.png)
 
 ### 2.3. Пасивний пошук із джерелами
 
@@ -47,9 +60,25 @@ amass enum -d softserveinc.com
 amass enum -passive -d softserveinc.com -src
 ```
 
+Уривок виводу (найбільше імен дав Crtsh, база журналів сертифікатів):
+
 ```text
-⬜ ВСТАВИТИ ВИВІД
+[HackerTarget]    myheart.softserveinc.com
+[HackerTarget]    manage.softserveinc.com
+[HackerTarget]    mail.softserveinc.com
+[RapidDNS]        opentech.softserveinc.com
+[CertSpotter]     qad-support.softserveinc.com
+[Maltiverse]      prex.softserveinc.com
+[DNS SRV]         _sips._tcp.softserveinc.com
+[Bing]            www.softserveinc.com
+[Crtsh]           moodle.softserveinc.com
+[Crtsh]           e-learning.softserveinc.com
+...
+The enumeration has finished
+Discoveries are being migrated into the local database
 ```
+
+![Пасивний пошук: перша частина виводу](images/amass-04-enum-passive.png)
 
 ### 2.4. Пошук за організацією
 
@@ -60,8 +89,14 @@ amass intel -org google
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+ASN: 44384 - Test a hrefwww.google.comtesta.
+        92.61.192.0/20
+        185.111.140.0/22
 ```
+
+![Пошук за назвою google](images/amass-05-intel-org.png)
+
+Пошук іде за текстом опису, тому збіг слова не означає, що мережа належить Google. Тут в описі лише згадано `www.google.com`.
 
 ### 2.5. Reverse Whois
 
@@ -71,9 +106,9 @@ amass intel -org google
 amass intel -d softserveinc.com -whois
 ```
 
-```text
-⬜ ВСТАВИТИ ВИВІД
-```
+![Запуск reverse whois](images/amass-10-intel-whois.png)
+
+Команда завершилася без виводу й без помилок: пов'язаних доменів не знайдено. API-ключі для Amass не налаштовано, а більшість джерел reverse whois без них не працює.
 
 ### 2.6. Порівняння сканувань
 
@@ -84,18 +119,42 @@ amass track -d softserveinc.com
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+Between 12/22 23:33:44 2026 UTC -> 12/22 23:37:39 2026 UTC
+and     12/22 23:38:31 2026 UTC -> 12/22 23:38:46 2026 UTC
+Found: staffing-board.softserveinc.com
+Found: admin.softserveinc.com
+Found: cdninc.softserveinc.com
+...
 ```
+
+![Порівняння двох сканувань: перша частина виводу](images/amass-06-track.png)
+
+`Found` позначає імена, яких не було в попередньому скануванні. Тут вони з'явилися не тому, що компанія створила нові субдомени за кілька хвилин: друге сканування було пасивним і додало імена без перевірки через DNS.
 
 ### 2.7. Перегляд збережених результатів
 
-`-show` виводить результати з локальної бази, `-names` лише імена.
+`-show` виводить результати з локальної бази й підсумок за мережами.
 
 ```bash
 amass db -show -d softserveinc.com
-amass db -names -d softserveinc.com
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+82 names discovered - cert: 63, api: 3, scrape: 3, dns: 13
 ```
+
+![Імена з локальної бази](images/amass-07-db-names.png)
+
+![Підсумок із бази за ASN](images/amass-08-db-summary.png)
+
+База показує ті самі 82 імені, що й крок 2.2.
+
+`-names` виводить лише імена.
+
+```bash
+amass db -names -d softserveinc.com
+```
+
+![Імена з бази: перша частина виводу](images/amass-09-db-only-names.png)
+
+Цей список довший: у ньому є й імена лише з пасивного сканування, наприклад `1c`, `dashboard`, `saml-lv-gw3`. `-show` вивів тільки імена, для яких відомі IP-адреси.
