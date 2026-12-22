@@ -24,8 +24,12 @@ amass -h
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+amass_Linux_arm64.zip: OK
+v3.23.3
+Usage: amass intel|enum|viz|track|db [options]
 ```
+
+![Перевірка архіву, версія та довідка Amass](images/amass-01-install.png)
 
 ### 2.2. Базовий пошук субдоменів
 
