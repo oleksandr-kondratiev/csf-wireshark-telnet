@@ -1,0 +1,101 @@
+# Amass: пошук субдоменів
+
+## 1. Середовище
+
+Kali Linux ARM64 у UTM, Amass 3.23.3. Ціль: `softserveinc.com`, домен з інструкції уроку.
+
+**Відхилення від інструкції:** в інструкції встановлюється Amass 4, але в ньому вже немає команд `track` і `db` та параметра `-src`. Тому використано версію 3.23.3, де є всі команди уроку.
+
+## 2. Хід роботи
+
+### 2.1. Встановлення та довідка
+
+Офіційний архів із GitHub, перевірка контрольної суми та запуск довідки.
+
+```bash
+mkdir -p ~/osint && cd ~/osint
+wget https://github.com/owasp-amass/amass/releases/download/v3.23.3/amass_Linux_arm64.zip
+wget https://github.com/owasp-amass/amass/releases/download/v3.23.3/amass_checksums.txt
+grep amass_Linux_arm64.zip amass_checksums.txt | sha256sum -c
+unzip amass_Linux_arm64.zip
+alias amass=~/osint/amass_Linux_arm64/amass
+amass -version
+amass -h
+```
+
+```text
+⬜ ВСТАВИТИ ВИВІД
+```
+
+### 2.2. Базовий пошук субдоменів
+
+`-d` задає цільовий домен.
+
+```bash
+amass enum -d softserveinc.com
+```
+
+```text
+⬜ ВСТАВИТИ ВИВІД
+```
+
+### 2.3. Пасивний пошук із джерелами
+
+`-passive` вимикає DNS-перевірку знайдених імен, `-src` показує джерело кожного імені.
+
+```bash
+amass enum -passive -d softserveinc.com -src
+```
+
+```text
+⬜ ВСТАВИТИ ВИВІД
+```
+
+### 2.4. Пошук за організацією
+
+Шукає автономні системи (AS), в описі яких є вказана назва.
+
+```bash
+amass intel -org google
+```
+
+```text
+⬜ ВСТАВИТИ ВИВІД
+```
+
+### 2.5. Reverse Whois
+
+Параметр `-whois` виконує зворотний пошук (reverse whois): знаходить інші домени, пов'язані з власником указаного домену.
+
+```bash
+amass intel -d softserveinc.com -whois
+```
+
+```text
+⬜ ВСТАВИТИ ВИВІД
+```
+
+### 2.6. Порівняння сканувань
+
+Показує зміни між збереженими скануваннями з кроків 2.2 і 2.3.
+
+```bash
+amass track -d softserveinc.com
+```
+
+```text
+⬜ ВСТАВИТИ ВИВІД
+```
+
+### 2.7. Перегляд збережених результатів
+
+`-show` виводить результати з локальної бази, `-names` лише імена.
+
+```bash
+amass db -show -d softserveinc.com
+amass db -names -d softserveinc.com
+```
+
+```text
+⬜ ВСТАВИТИ ВИВІД
+```
