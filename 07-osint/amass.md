@@ -39,9 +39,18 @@ Usage: amass intel|enum|viz|track|db [options]
 amass enum -d softserveinc.com
 ```
 
+Amass знайшов 82 імені:
+
 ```text
-⬜ ВСТАВИТИ ВИВІД
+82 names discovered - cert: 31, api: 29, dns: 7, scrape: 15
+The enumeration has finished
 ```
+
+![Знайдені субдомени](images/amass-02-enum-names.png)
+
+Підсумок за автономними системами (ASN) і підмережами:
+
+![Підсумок сканування за ASN](images/amass-03-enum-summary.png)
 
 ### 2.3. Пасивний пошук із джерелами
 
