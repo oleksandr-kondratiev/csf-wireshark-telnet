@@ -4,7 +4,7 @@
 
 | Тема | Звіти | Стан |
 |---|---|---|
-| Network Forensics | [Перехоплення Telnet у Wireshark](wireshark-telnet/README.md) | Готово |
+| Урок 05. Wireshark | [Перехоплення Telnet у Wireshark](05-wireshark/README.md) | Готово |
 | Урок 07. OSINT | [Amass](07-osint/amass.md), [Sherlock](07-osint/sherlock.md), [Shodan](07-osint/shodan.md) | У роботі |
 
 Усі дії виконано з навчальною метою: у власних віртуальних машинах або з відкритими джерелами даних.
