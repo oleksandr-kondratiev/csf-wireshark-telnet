@@ -3,11 +3,7 @@
 Практичне завдання з Network Forensics, курс Cybersecurity Fundamentals (SoftServe Academy).
 Умова: [telnetPCAP.md](https://github.com/dimdimuzun/CSF-tcpdump/blob/main/telnetPCAP.md)
 
-## 1. Мета
-
-> **[ТЕКСТ 1: що перевіряли, 1–3 речення]**
-
-## 2. Середовище
+## 1. Середовище
 
 | Роль | Машина | IP |
 |---|---|---|
@@ -20,9 +16,9 @@
 
 Для входу створено окремого тестового користувача `student` з паролем `123456`.
 
-## 3. Хід роботи
+## 2. Хід роботи
 
-### 3.1. Telnet-сервер на Victim
+### 2.1. Telnet-сервер на Victim
 
 ```bash
 sudo apt update
@@ -41,7 +37,7 @@ sudo ss -tlnp | grep :23
 
 ![Telnet-сервер слухає порт 23](images/01-telnet-server.png)
 
-### 3.2. Захоплення і вхід через Telnet
+### 2.2. Захоплення і вхід через Telnet
 
 На `kali` у Wireshark запущено захоплення на інтерфейсі `eth0`, після чого виконано вхід:
 
@@ -51,7 +47,7 @@ telnet 192.168.64.4
 
 ![Вхід через Telnet](images/02-telnet-login.png)
 
-### 3.3. Фільтр у Wireshark
+### 2.3. Фільтр у Wireshark
 
 ```
 tcp.port == 23
@@ -61,20 +57,8 @@ tcp.port == 23
 
 ![Пакети Telnet після фільтрації](images/03-wireshark-filter.png)
 
-### 3.4. Follow TCP Stream
+### 2.4. Follow TCP Stream
 
 Правою кнопкою на пакеті `TELNET` → **Follow → TCP Stream**. Червоним показано дані клієнта, синім – сервера.
 
 ![Логін і пароль у TCP Stream](images/04-tcp-stream.png)
-
-## 4. Результат
-
-> **[ТЕКСТ 2: що знайшли в TCP Stream і де саме]**
-
-## 5. Спостереження
-
-> **[ТЕКСТ 3: чому літери логіна подвоєні, а пароль ні]**
-
-## 6. Висновок
-
-> **[ТЕКСТ 4: хто міг би перехопити такий трафік і чому SSH кращий за Telnet]**
