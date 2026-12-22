@@ -32,8 +32,23 @@ sherlock softserve --print-all
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+[*] Checking username softserve on:
+[-] 2Dimensions: Not Found!
+[+] Behance: https://www.behance.net/softserve
+[-] BOOTH: Blocked by bot detection (proxy may help)
+[-] Championat: Error Connecting
+[+] YouTube: https://www.youtube.com/@softserve
+...
+[*] Search completed with 116 results
 ```
+
+![Початок виводу](images/sherlock-02-print-all-start.png)
+
+![Кінець виводу](images/sherlock-03-print-all-end.png)
+
+`[+]` означає, що профіль знайдено, `Not Found!` – що його немає. `Blocked by bot detection`, `Error Connecting` і `Timeout Error` означають, що сайт перевірити не вдалося.
+
+Sherlock перевіряє лише нікнейм, тому 116 збігів не доводять, що всі ці профілі належать компанії SoftServe.
 
 ### 2.3. Локальний список сайтів
 
