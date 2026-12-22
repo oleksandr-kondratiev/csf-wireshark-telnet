@@ -106,9 +106,9 @@ ASN: 44384 - Test a hrefwww.google.comtesta.
 amass intel -d softserveinc.com -whois
 ```
 
-```text
-⬜ ВСТАВИТИ ВИВІД
-```
+![Запуск reverse whois](images/amass-10-intel-whois.png)
+
+Команда завершилася без виводу й без помилок: пов'язаних доменів не знайдено. API-ключі для Amass не налаштовано, а більшість джерел reverse whois без них не працює.
 
 ### 2.6. Порівняння сканувань
 
