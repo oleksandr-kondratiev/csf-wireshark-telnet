@@ -1,11 +1,7 @@
 # Урок 07. OSINT
 
-Збір інформації з відкритих джерел (OSINT, open-source intelligence) трьома інструментами.
+- [Amass](amass.md): субдомени `softserveinc.com`
+- [Sherlock](sherlock.md): профілі з нікнеймом `softserve`
+- [Shodan](shodan.md): відкриті порти та сервіси
 
-| Звіт | Інструмент | Що шукаємо |
-|---|---|---|
-| [amass.md](amass.md) | OWASP Amass | Субдомени `softserveinc.com` |
-| [sherlock.md](sherlock.md) | Sherlock | Профілі з нікнеймом `softserve` |
-| [shodan.md](shodan.md) | Shodan CLI | Відкриті порти та сервіси за даними Shodan |
-
-Середовище: Kali Linux ARM64 у віртуальній машині UTM на Mac з Apple Silicon.
+Середовище: Kali Linux ARM64 в UTM. Довгий вивід на знімках скорочено, пропуски позначено трьома крапками.
