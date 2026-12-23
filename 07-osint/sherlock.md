@@ -68,6 +68,21 @@ sherlock --local softserve
 
 ```bash
 sherlock softserve -o ~/result.txt
+```
+
+```text
+[*] Search completed with 117 results
+```
+
+![Початок виводу](images/sherlock-05-output-start.png)
+
+![Кінець виводу](images/sherlock-06-output-end.png)
+
+Результатів на один більше, ніж у кроці 2.2: сайт Archive of Our Own тоді не відповів вчасно (`Timeout Error`), а тепер профіль знайдено.
+
+Вміст збереженого файлу:
+
+```bash
 cat ~/result.txt
 ```
 
