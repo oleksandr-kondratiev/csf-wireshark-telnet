@@ -78,7 +78,7 @@ sherlock softserve -o ~/result.txt
 
 ![Кінець виводу](images/sherlock-06-output-end.png)
 
-Результатів на один більше, ніж у кроці 2.2: сайт Archive of Our Own тоді не відповів вчасно (`Timeout Error`), а тепер профіль знайдено.
+Результатів на один більше, ніж у кроці 2.2, через сайт Archive of Our Own. У 2.2 він не відповів вчасно (`Timeout Error`), тут профіль позначено як знайдений, а в кроці 2.5 – `Not Found!`. Тому цей збіг непідтверджений і може бути хибним (false positive).
 
 Вміст збереженого файлу:
 
@@ -100,8 +100,18 @@ tail -n 5 ~/result.txt
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+[*] Search completed with 116 results
 ```
+
+![Початок виводу](images/sherlock-08-output-print-all-start.png)
+
+![Кінець виводу](images/sherlock-09-output-print-all-end.png)
+
+Кінець збереженого файлу:
+
+![Останні рядки result.txt](images/sherlock-10-tail.png)
+
+У консолі видно всі перевірені сайти, а у файлі лише знайдені профілі та їхня кількість. Обидва джерела показують 116.
 
 ### 2.6. Експорт у CSV
 
