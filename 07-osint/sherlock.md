@@ -124,5 +124,24 @@ head -n 5 softserve.csv
 ```
 
 ```text
-⬜ ВСТАВИТИ ВИВІД
+[*] Search completed with 116 results
+
+-rw-rw-r-- 1 kali-admin kali-admin  4562 Dec 23 02:06 /home/kali-admin/result.txt
+-rw-rw-r-- 1 kali-admin kali-admin 13299 Dec 23 02:11 softserve.csv
+
+username,name,url_main,url_user,exists,http_status,response_time_s
+softserve,7Cups,https://www.7cups.com/,https://www.7cups.com/@softserve,Claimed,202,0.09948402000009082
+softserve,9GAG,https://www.9gag.com/,https://www.9gag.com/u/softserve,Claimed,200,1.16247589699924
+softserve,Airliners,https://www.airliners.net/,https://www.airliners.net/user/softserve/profile/photos,Claimed,202,0.14418138899964106
+softserve,AniWorld,https://aniworld.to/,https://aniworld.to/user/profil/softserve,Claimed,404,0.39378374999978405
 ```
+
+![Початок виводу](images/sherlock-11-csv-start.png)
+
+![Кінець виводу](images/sherlock-12-csv-end.png)
+
+![Створені файли](images/sherlock-13-files.png)
+
+![Перші рядки softserve.csv](images/sherlock-14-csv-head.png)
+
+На відміну від текстового файлу, CSV містить код відповіді сайту (`http_status`). Він допомагає помітити сумнівні збіги: AniWorld позначено як `Claimed`, хоча сайт відповів `404`, тобто профіль може не існувати.
